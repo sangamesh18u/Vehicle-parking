@@ -1,0 +1,148 @@
+preencoded.png
+Vehicle Parking 
+Management System
+A Database Management System Mini -Project — automating parking 
+operations, slot allocation, and billing for efficient urban parking 
+management.
+DBMS MINI -PROJECT
+ SMART PARKING
+preencoded.png
+Introduction
+Rapid urbanisation has led to a surge in 
+vehicle ownership, making parking 
+management a critical challenge for cities 
+and institutions alike.
+The Vehicle Parking Management System 
+(VPMS)  is a database -driven application 
+designed to streamline parking operations — 
+from slot allocation and entry/exit tracking to 
+automated billing and reporting.
+This mini -project demonstrates 
+practical application of relational 
+database design, SQL queries, and 
+transaction management  in a real -
+world scenario.
+
+preencoded.png
+Problem Statement
+Manual Record -Keeping
+Paper -based logs are error -prone, time -consuming, and difficult to audit or 
+retrieve quickly.
+No Real -Time Slot Visibility
+Drivers waste time searching for available slots with no digital indication of 
+occupancy status.
+Billing Inefficiencies
+Manual calculation of parking fees leads to discrepancies, delays, and revenue 
+loss.
+Lack of Reporting
+Administrators cannot generate occupancy reports, revenue summaries, or 
+usage analytics efficiently.
+
+preencoded.png
+Current Landscape
+Existing Systems & Their Limitations
+Key Limitations Across All Systems
+No concurrency control  — multiple attendants cannot update 
+records simultaneously
+Absence of data integrity  — duplicate entries and orphan 
+records are common
+Poor scalability  — systems fail under high vehicle volume
+No audit trail  — changes and transactions cannot be tracked
+
+preencoded.png
+Our Solution
+Proposed Work
+The proposed VPMS introduces a centralised relational database  with a structured schema, automated workflows, and role -based 
+access for administrators and attendants.
+Automated Ticket Generation
+Unique ticket ID assigned on vehicle entry with timestamp.
+Smart Slot Allocation
+Real -time slot availability checked before entry confirmation.
+Dynamic Fee Calculation
+Fees computed based on vehicle type and duration of stay.
+Reporting Dashboard
+Occupancy, revenue, and historical reports generated on 
+demand.
+
+preencoded.png
+Technical Specifications
+System Requirements
+Hardware Requirements
+Processor
+Intel Core i3 or 
+equivalent (min. 2 GHz)Memory
+4 GB RAM minimum; 8 
+GB recommended
+Storage
+500 MB free disk space for database filesSoftware Requirements
+OS
+Windows 10 / Ubuntu 
+20.04 LTSDBMS
+MySQL 8.0 / PostgreSQL 
+14
+Frontend
+Python (Tkinter) / Java (Swing)
+
+preencoded.png
+Data Architecture
+Database Schema
+The system is built on five core relational tables  with foreign key constraints ensuring referential integrity.
+Table Key Attributes Primary Key Foreign Keys
+parking_slots slot_id, floor, status, vehicle_type slot_id —
+vehicles vehicle_id, reg_no, vehicle_type, owner_name vehicle_id —
+tickets ticket_id, vehicle_id, slot_id, entry_time, 
+exit_timeticket_id vehicle_id, slot_id
+payments payment_id, ticket_id, amount, payment_mode, 
+statuspayment_id ticket_id
+admins admin_id, username, password_hash, role admin_id —
+
+preencoded.png
+Visual Data Model
+ER Diagram
+The Entity -Relationship diagram illustrates how the five entities interact 
+through one-to-many  and many -to-one relationships, forming a fully 
+normalised schema up to 3NF.
+• A Vehicle  can have multiple Tickets  (historical visits)
+• A Slot is associated with many Tickets  over time
+• Each Ticket  maps to exactly one Payment  record
+• Cardinality and participation constraints are enforced via foreign 
+keys
+
+preencoded.png
+System Output
+Results & Screenshots
+Slot Occupancy 
+Dashboard
+Real -time visual grid showing 
+available (green) and 
+occupied (red) slots across 
+floors.
+Automated Ticket 
+Generation
+Ticket issued on entry with 
+unique ID, vehicle 
+registration, and timestamp.
+Fee Calculation & 
+Billing
+Dynamic fee computation 
+based on duration and 
+vehicle category with 
+payment confirmation.
+SQL Query Execution
+Sample queries 
+demonstrating SELECT, JOIN, 
+and aggregate functions on 
+live data.
+
+preencoded.png
+Conclusion
+The Vehicle Parking Management System  successfully addresses the inefficiencies of manual parking operations 
+through a robust, normalised relational database design.
+Automation Achieved
+Entry, exit, and billing processes are fully automated with minimal human intervention.
+Data Integrity
+Foreign keys, constraints, and transactions ensure consistent and reliable data.
+Scalable Design
+Schema supports multi -floor expansion and high vehicle throughput without redesign.
+Future Scope
+Integration with IoT sensors, mobile app booking, and cloud deployment.
